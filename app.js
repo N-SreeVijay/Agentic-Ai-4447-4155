@@ -19,14 +19,13 @@ const userdonationRoute = require('./routes/userdonationRoute');
 const profileRoute = require('./routes/profile');
 const animalChatRoute = require("./routes/animalChatRoute");
 
-// MongoDB connection setup
-mongoose.connect('mongodb://127.0.0.1:27017/farm1')
-    .then(() => {
-        console.log('Connected to MongoDB');
-    })
-    .catch((error) => {
-        console.error('Error connecting to MongoDB:', error);
-    });
+mongoose.connect(process.env.MONGO_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log('✅ Connected to MongoDB Atlas'))
+.catch(err => console.error('❌ MongoDB Connection Error:', err));
+
 
 
 // Middleware for parsing JSON and form data
@@ -164,7 +163,5 @@ app.get('/logout', (req, res) => {
         res.redirect('/index');
     });
 });
+module.exports = app;
 
-app.listen(4747, () => {
-    console.log('Server is running on port 4747 link: http://localhost:4747');
-});
